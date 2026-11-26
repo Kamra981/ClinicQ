@@ -4,7 +4,6 @@ Web app for small clinics and OPDs: patients book slots and get a token, recepti
 doctors call the next patient, and the admin sees reports. Built with HTML, CSS and JavaScript only.
 Data is stored in browser Local Storage.
 
-**Live site:** https://YOUR-USERNAME.github.io/clinicq/
 
 ## Run locally
 Open `index.html` in a browser. No install needed.
