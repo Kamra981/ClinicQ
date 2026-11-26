@@ -5,6 +5,7 @@ doctors call the next patient, and the admin sees reports. Built with HTML, CSS 
 Data is stored in browser Local Storage.
 
 
+
 ## Run locally
 Open `index.html` in a browser. No install needed.
 
