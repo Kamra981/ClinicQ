@@ -389,3 +389,54 @@ td {
 .scroll {
     overflow-x: auto
 }
+
+/* Login / register */
+.auth-body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--secondary), #fff)
+}
+
+.auth-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 2rem;
+    width: min(420px, 92vw)
+}
+
+.demo {
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--muted)
+}
+
+/* Responsive (mobile) */
+@media(max-width:640px) {
+    h1 {
+        font-size: 26px
+    }
+
+    h2 {
+        font-size: 20px
+    }
+
+    .topbar {
+        padding: .6rem 1rem
+    }
+
+    .tabs {
+        order: 3;
+        width: 100%;
+        flex: none
+    }
+
+    .row {
+        align-items: flex-start
+    }
+
+    .acts {
+        width: 100%
+    }
+}
