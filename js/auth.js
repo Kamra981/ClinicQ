@@ -27,5 +27,11 @@ const Auth = {
     Store.set('users', users);
     return Auth.login(phone, password);
   },
+  // Role-based access control: wrong role or no session goes back to login
+  guard(role) {
+    const s = Store.get('session', null);
+    if (!s || s.role !== role) { location.href = 'index.html?denied=1'; return null; }
+    return s;
+  },
 
 };
