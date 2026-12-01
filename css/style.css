@@ -1,0 +1,442 @@
+/* ClinicQ global styles - from your Figma work*/
+:root {
+    --primary: #0F766E;
+    --primary-d: #115E59;
+    --secondary: #E6F4F1;
+    --accent: #F59E0B;
+    --danger: #DC2626;
+    --ok: #16A34A;
+    --text: #0f172a;
+    --muted: #64748b;
+    --bg: #f6faf9;
+    --line: #d5e3e0;
+    --r: 12px
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font: 400 16px/1.5 'Poppins', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text)
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 .5rem
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 1rem
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 1rem 0 .5rem
+}
+
+a {
+    color: var(--primary);
+    font-weight: 600
+}
+
+.muted,
+small {
+    color: var(--muted)
+}
+
+.center {
+    text-align: center
+}
+
+[hidden] {
+    display: none !important
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px
+}
+
+/* Layout */
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding: .75rem 1.5rem;
+    background: var(--primary);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 5
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 22px
+}
+
+.brand span {
+    color: var(--accent)
+}
+
+.brand.big {
+    font-size: 34px;
+    text-align: center;
+    color: var(--primary)
+}
+
+.tabs {
+    display: flex;
+    gap: .25rem;
+    flex: 1;
+    flex-wrap: wrap
+}
+
+.tabs button {
+    background: transparent;
+    border: 0;
+    color: #d7f0ec;
+    font: 600 15px 'Poppins', sans-serif;
+    padding: .5rem .9rem;
+    border-radius: 8px;
+    cursor: pointer
+}
+
+.tabs button.active,
+.tabs button:hover {
+    background: #fff;
+    color: var(--primary)
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-size: 14px
+}
+
+.container {
+    max-width: 1000px;
+    margin: 1.5rem auto;
+    padding: 0 1rem
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 1.25rem;
+    margin-bottom: 1rem
+}
+
+.grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-bottom: 1rem
+}
+
+.stat {
+    background: var(--secondary);
+    border-radius: var(--r);
+    padding: 1rem
+}
+
+.stat b {
+    display: block;
+    font-size: 28px;
+    color: var(--primary)
+}
+
+/* Forms and buttons */
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: .75rem
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    margin-top: .25rem;
+    padding: .65rem .8rem;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    font: 400 16px 'Poppins', sans-serif;
+    background: #fff
+}
+
+input[type=checkbox] {
+    display: inline-block;
+    width: auto;
+    margin-right: .5rem
+}
+
+.inline {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap
+}
+
+.inline>* {
+    flex: 1;
+    min-width: 140px
+}
+
+.btn {
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: .65rem 1.2rem;
+    font: 600 15px 'Poppins', sans-serif;
+    cursor: pointer
+}
+
+.btn:hover {
+    background: var(--primary-d)
+}
+
+.btn.ghost {
+    background: transparent;
+    border: 1.5px solid #fff;
+    color: #fff
+}
+
+.btn.sec {
+    background: var(--secondary);
+    color: var(--primary)
+}
+
+.btn.danger {
+    background: var(--danger);
+    color: #fff
+}
+
+.btn.sm {
+    padding: .3rem .7rem;
+    font-size: 13px
+}
+
+.btn:disabled {
+    background: #cbd5d1;
+    color: #6b7b77;
+    cursor: not-allowed
+}
+
+.slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .5rem 0
+}
+
+.slot {
+    background: #fff;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    border-radius: 8px;
+    padding: .45rem .9rem;
+    font: 600 14px 'Poppins', sans-serif;
+    cursor: pointer
+}
+
+.slot:hover {
+    background: var(--primary);
+    color: #fff
+}
+
+/* Queue rows and badges */
+.row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: .5rem;
+    flex-wrap: wrap
+}
+
+.row.prio {
+    border-color: var(--accent);
+    background: #fffbeb
+}
+
+.tok {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 8px;
+    padding: .3rem .6rem;
+    font-weight: 700;
+    min-width: 48px;
+    text-align: center
+}
+
+.info {
+    flex: 1;
+    min-width: 140px
+}
+
+.info small {
+    display: block
+}
+
+.acts {
+    display: flex;
+    gap: .35rem;
+    flex-wrap: wrap
+}
+
+.badge {
+    padding: .15rem .6rem;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #e2e8f0
+}
+
+.b-Booked {
+    background: #dbeafe;
+    color: #1e40af
+}
+
+.b-Waiting {
+    background: #fef3c7;
+    color: #92400e
+}
+
+.b-InConsultation {
+    background: #ccfbf1;
+    color: #115e59
+}
+
+.b-Completed {
+    background: #dcfce7;
+    color: #166534
+}
+
+.b-No-show,
+.b-Cancelled {
+    background: #fee2e2;
+    color: #991b1b
+}
+
+.b-Priority {
+    background: var(--accent);
+    color: #fff
+}
+
+.now {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--primary)
+}
+
+.alert {
+    background: #fef3c7;
+    border-left: 5px solid var(--accent);
+    padding: .75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem
+}
+
+.alert.err {
+    background: #fee2e2;
+    border-color: var(--danger)
+}
+
+.toast {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ok);
+    color: #fff;
+    padding: .7rem 1.2rem;
+    border-radius: 10px;
+    z-index: 20;
+    font-weight: 600
+}
+
+.toast.err {
+    background: var(--danger)
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+th,
+td {
+    text-align: left;
+    padding: .5rem;
+    border-bottom: 1px solid var(--line)
+}
+
+.scroll {
+    overflow-x: auto
+}
+
+/* Login / register */
+.auth-body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--secondary), #fff)
+}
+
+.auth-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 2rem;
+    width: min(420px, 92vw)
+}
+
+.demo {
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--muted)
+}
+
+/* Responsive (mobile) */
+@media(max-width:640px) {
+    h1 {
+        font-size: 26px
+    }
+
+    h2 {
+        font-size: 20px
+    }
+
+    .topbar {
+        padding: .6rem 1rem
+    }
+
+    .tabs {
+        order: 3;
+        width: 100%;
+        flex: none
+    }
+
+    .row {
+        align-items: flex-start
+    }
+
+    .acts {
+        width: 100%
+    }
+}
