@@ -33,5 +33,25 @@ const Auth = {
     if (!s || s.role !== role) { location.href = 'index.html?denied=1'; return null; }
     return s;
   },
-
+  logout() { localStorage.removeItem('cq_session'); location.href = 'index.html'; },
+  addDoctor(name, phone, password, specialty, avgConsult) {
+    if (!name.trim() || !phone.trim() || !specialty.trim()) return { ok: false, error: 'Name, username and specialty are required' };
+    if (password.length < 6) return { ok: false, error: 'Password must be at least 6 characters' };
+    if (!(avgConsult >= 1 && avgConsult <= 120)) return { ok: false, error: 'Average consultation must be 1-120 minutes' };
+    const users = Store.get('users');
+    if (users.some(u => u.phone === phone.trim())) return { ok: false, error: 'This username already exists' };
+    const id = Store.nextId('user');
+    users.push({ id, name: name.trim(), phone: phone.trim(), password: Auth.hash(password), role: 'doctor', specialty: specialty.trim(), avgConsult });
+    Store.set('users', users);
+    const schedules = Store.get('schedules'); schedules.push({ doctorId: id, start: '09:00', end: '13:00', slot: 20 });
+    Store.set('schedules', schedules);
+    return { ok: true };
+  },
+  removeDoctor(id) {
+    const busy = Store.get('appointments').some(a => a.doctorId === id && ['Booked', 'Waiting', 'In Consultation'].includes(a.status));
+    if (busy) return { ok: false, error: 'Doctor has active appointments. Handle them first.' };
+    Store.set('users', Store.get('users').filter(u => u.id !== id));
+    Store.set('schedules', Store.get('schedules').filter(s => s.doctorId !== id));
+    return { ok: true };
+  }
 };
