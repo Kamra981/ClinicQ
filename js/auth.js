@@ -17,5 +17,15 @@ const Auth = {
     Store.set('session', { id: user.id, role: user.role, name: user.name });
     return { ok: true, user };
   },
+  register(name, phone, password) {
+    if (!name.trim() || !phone.trim() || !password) return { ok: false, error: 'All fields are required' };
+    if (!Auth.validatePhone(phone.trim())) return { ok: false, error: 'Phone must be 11 digits like 03001234567' };
+    if (password.length < 6) return { ok: false, error: 'Password must be at least 6 characters' };
+    const users = Store.get('users');
+    if (users.some(u => u.phone === phone.trim())) return { ok: false, error: 'This phone is already registered. Please log in.' };
+    users.push({ id: Store.nextId('user'), name: name.trim(), phone: phone.trim(), password: Auth.hash(password), role: 'patient' });
+    Store.set('users', users);
+    return Auth.login(phone, password);
+  },
 
 };
