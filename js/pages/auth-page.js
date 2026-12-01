@@ -11,5 +11,10 @@
     const r = Auth.login(document.getElementById('login-id').value, document.getElementById('login-pw').value);
     if (r.ok) location.href = Auth.homePage(r.user.role); else show(r.error);
   });
-
+  const reg = document.getElementById('register-form');
+  if (reg) reg.addEventListener('submit', e => {
+    e.preventDefault();
+    const r = Auth.register(document.getElementById('reg-name').value, document.getElementById('reg-phone').value, document.getElementById('reg-pw').value);
+    if (r.ok) location.href = Auth.homePage('patient'); else show(r.error);
+  });
 })();
