@@ -1,0 +1,48 @@
+/* ClinicQ global styles - from your Figma work*/
+:root {
+    --primary: #0F766E;
+    --primary-d: #115E59;
+    --secondary: #E6F4F1;
+    --accent: #F59E0B;
+    --danger: #DC2626;
+    --ok: #16A34A;
+    --text: #0f172a;
+    --muted: #64748b;
+    --bg: #f6faf9;
+    --line: #d5e3e0;
+    --r: 12px
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font: 400 16px/1.5 'Poppins', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text)
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 .5rem
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 1rem
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 1rem 0 .5rem
+}
+
+a {
+    color: var(--primary);
+    font-weight: 600
+}
