@@ -10,5 +10,26 @@ const Booking = {
     for (let t = Booking.toMin(s.start); t + s.slot <= Booking.toMin(s.end); t += s.slot) out.push(Booking.fmt(t));
     return out;
   },
+  // Free slots: not taken, and not already in the past when the date is today
+  freeSlots(doctorId, date) {
+    const taken = Store.get('appointments')
+      .filter(a => a.doctorId === doctorId && a.date === date && a.time && !['Cancelled', 'No-show'].includes(a.status))
+      .map(a => a.time);
+    const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+    return Booking.slots(doctorId).filter(t => !taken.includes(t) && (date !== Store.today() || Booking.toMin(t) > nowMin));
+  },
+  book(patientId, doctorId, date, time) {
+    if (!date || date < Store.today()) return { ok: false, error: 'Please choose today or a future date' };
+    // Re-check at save time so the same slot can never be double-booked
+    if (!Booking.freeSlots(doctorId, date).includes(time)) return { ok: false, error: 'That slot was just taken. Please pick another.' };
+    const patient = Store.get('users').find(u => u.id === patientId);
+    const tokenNo = Queue.nextTokenNo(doctorId, date);
+    const appt = {
+      id: Store.nextId('appt'), patientId, patientName: patient.name, phone: patient.phone, doctorId, date, time,
+      source: 'online', status: 'Booked', tokenNo, priority: false, reason: '', order: tokenNo, createdAt: Date.now()
+    };
+    const all = Store.get('appointments'); all.push(appt); Store.set('appointments', all);
+    return { ok: true, appt };
+  },
 
 };
