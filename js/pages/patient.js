@@ -45,4 +45,27 @@
     $('lq-body').innerHTML = html;
   }
 
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-action]'); if (!b) return;
+    const a = b.dataset.action, id = Number(b.dataset.id);
+    if (a === 'book') {
+      const r = Booking.book(session.id, Number($('bk-doctor').value), $('bk-date').value, b.dataset.time);
+      if (!r.ok) { UI.toast(r.error, 'err'); renderSlots(); return; }
+      if (rescheduleId) { Booking.cancel(rescheduleId); rescheduleId = null; $('rs-note').hidden = true; }
+      const t = r.appt;
+      $('bk-result').innerHTML = `<div class="card"><h2>Booking confirmed</h2><div class="now">Token #${t.tokenNo}</div>
+        <p>Appointment ID ${t.id} - ${UI.esc(UI.doctorName(t.doctorId))} - ${t.date} at ${t.time}</p></div>`;
+      UI.toast('Appointment booked');
+    } else if (a === 'cancel') {
+      const r = Booking.cancel(id);
+      if (r.ok) UI.toast('Appointment cancelled'); else UI.toast(r.error, 'err');
+
+    }
+  });
+  $('bk-doctor').addEventListener('change', renderSlots);
+  $('bk-date').addEventListener('change', renderSlots);
+  $('lq-doctor').addEventListener('change', renderQueue);
+  window.addEventListener('storage', renderAll);
+  setInterval(renderQueue, 4000); // live refresh
+
 })();
