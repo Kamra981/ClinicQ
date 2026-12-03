@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>ClinicQ - Doctor</title></head><body><header class="topbar"><div class="brand">Clinic<span>Q</span></div><nav class="tabs">
+<button data-tab="queue">Today's queue</button><button data-tab="schedule">My schedule</button></nav><div class="user"><span id="user-name"></span><button class="btn ghost sm" data-action="logout">Logout</button></div></header><main class="container">
+<section class="panel" id="tab-queue"><div class="card"><h2>Today's patients</h2>
+<div class="inline"><div class="stat"><small>Now serving</small><b id="dq-now">-</b></div><div class="stat"><small>Waiting</small><b id="dq-wait">0</b></div></div><br>
+<button class="btn" id="next-btn">Next patient</button><br><br><div id="dq-list"></div></div></section>
+<section class="panel" id="tab-schedule"><div class="card"><h2>Weekly schedule</h2>
+<form id="sch-form" novalidate><div class="inline"><label>Start<input type="time" id="sch-start"></label><label>End<input type="time" id="sch-end"></label>
+<label>Slot length (minutes)<input type="number" id="sch-slot"></label></div><button class="btn" type="submit">Save schedule</button></form>
+<p class="muted" id="sch-info"></p></div></section>
+</main><script src="js/storage.js"></script><script src="js/auth.js"></script><script src="js/queue.js"></script><script src="js/booking.js"></script><script src="js/ui.js"></script><script src="js/pages/doctor.js"></script></body></html>
