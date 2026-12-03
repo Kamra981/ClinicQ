@@ -1,6 +1,9 @@
 /* queue.js - token queue logic: ordering, call next, priority, walk-ins, wait estimate */
 const Queue = {
-
+  nextTokenNo(doctorId, date) {
+    return Store.get('appointments').filter(a => a.doctorId === doctorId && a.date === date)
+      .reduce((max, a) => Math.max(max, a.tokenNo), 0) + 1;
+  },
   forDay(doctorId, date = Store.today()) {
     return Store.get('appointments').filter(a => a.doctorId === doctorId && a.date === date);
   },
@@ -35,6 +38,21 @@ const Queue = {
     if (!['Booked', 'Waiting', 'In Consultation'].includes(a.status)) return { ok: false, error: 'Token is already closed' };
     if (status === 'Completed' && a.status !== 'In Consultation') return { ok: false, error: 'Only a patient in consultation can be completed' };
     Store.update('appointments', id, { status, completedAt: Date.now() });
+    return { ok: true };
+  },
+  // Skip: token stays Waiting but moves to the back of the line
+  skip(id) {
+    const a = Store.get('appointments').find(x => x.id === id);
+    if (!a || a.status !== 'Waiting') return { ok: false, error: 'Only waiting patients can be skipped' };
+    const last = Queue.order(a.doctorId, a.date).reduce((m, x) => Math.max(m, x.order), 0);
+    Store.update('appointments', id, { order: last + 1, skipped: true });
+    return { ok: true };
+  },
+  setPriority(id, reason, on) {
+    if (on && !reason.trim()) return { ok: false, error: 'A reason is required for priority' };
+    const a = Store.get('appointments').find(x => x.id === id);
+    if (!a || !['Booked', 'Waiting'].includes(a.status)) return { ok: false, error: 'Priority can only be set on open tokens' };
+    Store.update('appointments', id, { priority: !!on, reason: on ? reason.trim() : '' });
     return { ok: true };
   },
 
