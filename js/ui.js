@@ -30,5 +30,20 @@ const UI = {
     document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'tab-' + id; });
     document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
   },
+  btn(action, id, label, cls = 'sec') { return `<button class="btn sm ${cls}" data-action="${action}" data-id="${id}">${label}</button>`; },
+  // Buttons shown on a queue row depend on the token status and the user's role
+  actionsFor(a, role) {
+    const prio = UI.btn('priority', a.id, a.priority ? 'Remove priority' : 'Priority');
+    if (a.status === 'In Consultation') return UI.btn('complete', a.id, 'Complete', '') + UI.btn('noshow', a.id, 'No-show', 'danger');
+    if (a.status === 'Waiting') return (role === 'doctor' ? UI.btn('skip', a.id, 'Skip') : '') + prio + UI.btn('noshow', a.id, 'No-show', 'danger');
+    if (a.status === 'Booked') return (role === 'receptionist' ? UI.btn('checkin', a.id, 'Check in', '') : '') + UI.btn('noshow', a.id, 'No-show', 'danger');
+    return '';
+  },
+  row(a, actions = '') {
+    return `<div class="row ${a.priority ? 'prio' : ''}"><div class="tok">#${a.tokenNo}</div>
+      <div class="info"><strong>${UI.esc(a.patientName)}</strong> ${a.priority ? '<span class="badge b-Priority">Priority</span>' : ''}
+      <small>${a.time ? a.time : 'Walk-in'} - ${a.source}${a.reason ? ' - ' + UI.esc(a.reason) : ''}</small></div>
+      ${UI.badge(a.status)}<div class="acts">${actions}</div></div>`;
+  },
 
 };
