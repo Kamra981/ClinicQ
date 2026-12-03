@@ -47,5 +47,13 @@ const Booking = {
     Store.update('appointments', id, { status: 'Cancelled', completedAt: Date.now() });
     return { ok: true };
   },
-
+  saveSchedule(doctorId, start, end, slot) {
+    if (!start || !end) return { ok: false, error: 'Start and end time are required' };
+    if (Booking.toMin(end) <= Booking.toMin(start)) return { ok: false, error: 'End time must be after start time' };
+    if (!(slot >= 5 && slot <= 60)) return { ok: false, error: 'Slot length must be 5-60 minutes' };
+    const list = Store.get('schedules').filter(s => s.doctorId !== doctorId);
+    list.push({ doctorId, start, end, slot });
+    Store.set('schedules', list);
+    return { ok: true };
+  }
 };
