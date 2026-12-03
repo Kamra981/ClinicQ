@@ -45,5 +45,27 @@ const UI = {
       <small>${a.time ? a.time : 'Walk-in'} - ${a.source}${a.reason ? ' - ' + UI.esc(a.reason) : ''}</small></div>
       ${UI.badge(a.status)}<div class="acts">${actions}</div></div>`;
   },
-
+  // One click handler for queue buttons, used by the doctor and reception pages
+  bindQueueActions(root, refresh) {
+    root.addEventListener('click', e => {
+      const b = e.target.closest('[data-action]'); if (!b) return;
+      const id = Number(b.dataset.id); let r;
+      switch (b.dataset.action) {
+        case 'complete': r = Queue.finish(id, 'Completed'); break;
+        case 'noshow': r = Queue.finish(id, 'No-show'); break;
+        case 'skip': r = Queue.skip(id); break;
+        case 'checkin': r = Queue.checkIn(id); break;
+        case 'priority': {
+          const a = Store.get('appointments').find(x => x.id === id);
+          if (a.priority) { r = Queue.setPriority(id, '', false); break; }
+          const reason = prompt('Reason for priority / emergency?');
+          if (reason === null) return;
+          r = Queue.setPriority(id, reason, true); break;
+        }
+        default: return;
+      }
+      if (r.ok) UI.toast('Updated'); else UI.toast(r.error, 'err');
+      refresh();
+    });
+  }
 };
