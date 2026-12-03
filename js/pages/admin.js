@@ -14,5 +14,4 @@
       <small>${UI.esc(d.specialty)} - login: ${UI.esc(d.phone)}</small></div>${UI.btn('remove', d.id, 'Remove', 'danger')}</div>`).join('')
       : '<p class="muted">No doctors yet. Add one above.</p>';
   }
-
 })();
