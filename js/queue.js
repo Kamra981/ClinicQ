@@ -14,7 +14,7 @@ const Queue = {
     return Queue.forDay(doctorId, date)
       .filter(a => a.status === 'In Consultation' || a.status === 'Waiting')
       .sort((a, b) => ((b.status === 'In Consultation') - (a.status === 'In Consultation')) ||
-                      (boost(b) - boost(a)) || (a.order - b.order));
+        (boost(b) - boost(a)) || (a.order - b.order));
   },
   // Everything still open today (queue + booked patients who have not arrived)
   pending(doctorId) {
@@ -65,9 +65,11 @@ const Queue = {
     if (Queue.forDay(doctorId, today).some(a => a.phone === phone.trim() && ['Booked', 'Waiting', 'In Consultation'].includes(a.status)))
       return { ok: false, error: 'Patient already has a token today. Use Check-in instead.' };
     const tokenNo = Queue.nextTokenNo(doctorId, today);
-    const appt = { id: Store.nextId('appt'), patientId: null, patientName: name.trim(), phone: phone.trim(), doctorId, date: today,
+    const appt = {
+      id: Store.nextId('appt'), patientId: null, patientName: name.trim(), phone: phone.trim(), doctorId, date: today,
       time: '', source: 'walk-in', status: 'Waiting', tokenNo, priority: !!priority, reason: priority ? reason.trim() : '',
-      order: tokenNo, createdAt: Date.now(), checkedInAt: Date.now() };
+      order: tokenNo, createdAt: Date.now(), checkedInAt: Date.now()
+    };
     const all = Store.get('appointments'); all.push(appt); Store.set('appointments', all);
     return { ok: true, appt };
   },
