@@ -16,4 +16,18 @@ t('register duplicate phone', run("Auth.register('A','03001234567','123456').ok"
 t('book free slot', run(`Booking.book(5,2,'${tomorrow}','09:00').ok`) === true);
 t('double booking blocked', run(`Booking.book(5,2,'${tomorrow}','09:00').ok`) === false);
 t('past date blocked', run("Booking.book(5,2,'2000-01-01','09:00').ok") === false);
-
+t('schedule end before start', run("Booking.saveSchedule(2,'12:00','09:00',20).ok") === false);
+t('slot boundary 4 min rejected', run("Booking.saveSchedule(2,'09:00','12:00',4).ok") === false);
+t('slot boundary 5 min accepted', run("Booking.saveSchedule(2,'09:00','12:00',5).ok") === true);
+t('call next on empty queue', run('Queue.callNext(2).error') === 'Queue is empty');
+run("Queue.addWalkIn(2,'P1','03001111111',false,'')"); run("Queue.addWalkIn(2,'P2','03002222222',false,'')"); run("Queue.addWalkIn(2,'P3','03003333333',true,'chest pain')");
+t('priority token goes first', run('Queue.order(2)[0].patientName') === 'P3');
+t('priority needs reason', run("Queue.addWalkIn(2,'P4','03004444444',true,'').ok") === false);
+t('duplicate walk-in blocked', run("Queue.addWalkIn(2,'P1','03001111111',false,'').ok") === false);
+run('Queue.callNext(2)');
+t('cannot call next while one in consultation', run('Queue.callNext(2).ok') === false);
+t('complete in-consultation', run("Queue.finish(Queue.order(2)[0].id,'Completed').ok") === true);
+t('skip moves token to back', run("(Queue.skip(Queue.order(2)[0].id), Queue.order(2).slice(-1)[0].patientName)") === 'P1');
+t('estimate = ahead x avg', run('Queue.estimate(Queue.order(2)[1]).minutes') === 10);
+t('remove doctor with active queue blocked', run('Auth.removeDoctor(2).ok') === false);
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
