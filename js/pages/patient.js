@@ -52,7 +52,7 @@
     if (a === 'book') {
       const doc = Number($('bk-doctor').value), date = $('bk-date').value;
       const r = rescheduleId ? Booking.reschedule(rescheduleId, session.id, doc, date, b.dataset.time)
-                             : Booking.book(session.id, doc, date, b.dataset.time);
+        : Booking.book(session.id, doc, date, b.dataset.time);
       if (!r.ok) { UI.toast(r.error, 'err'); renderSlots(); return; }
       if (rescheduleId) { rescheduleId = null; $('rs-note').hidden = true; }
       const t = r.appt;

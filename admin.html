@@ -1,13 +1,61 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>ClinicQ - Admin</title></head><body><header class="topbar"><div class="brand">Clinic<span>Q</span></div><nav class="tabs">
-<button data-tab="reports">Reports</button><button data-tab="doctors">Manage doctors</button></nav><div class="user"><span id="user-name"></span><button class="btn ghost sm" data-action="logout">Logout</button></div></header><main class="container">
-<section class="panel" id="tab-reports"><div class="card"><h2>Reports</h2>
-<div class="inline"><label>From<input type="date" id="rp-from"></label><label>To<input type="date" id="rp-to"></label>
-<label>Doctor<select id="rp-doctor"></select></label></div>
-<button class="btn" id="rp-run">Show report</button> <button class="btn sec" id="rp-demo">Add demo history</button>
-<div id="rp-out"></div></div></section>
-<section class="panel" id="tab-doctors"><div class="card"><h2>Add doctor</h2>
-<form id="doc-form" novalidate><div class="inline"><label>Name<input id="dc-name"></label><label>Username<input id="dc-user"></label>
-<label>Password<input id="dc-pw" type="password"></label><label>Specialty<input id="dc-spec"></label>
-<label>Avg consult (min)<input id="dc-avg" type="number" value="10"></label></div><button class="btn" type="submit">Add doctor</button></form></div>
-<div class="card"><h2>Doctors</h2><div id="dc-list"></div></div></section>
-</main><script src="js/storage.js"></script><script src="js/auth.js"></script><script src="js/queue.js"></script><script src="js/booking.js"></script><script src="js/ui.js"></script><script src="js/pages/admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ClinicQ - Admin</title>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">Clinic<span>Q</span></div>
+        <nav class="tabs">
+            <button data-tab="reports">Reports</button><button data-tab="doctors">Manage doctors</button>
+        </nav>
+        <div class="user"><span id="user-name"></span><button class="btn ghost sm" data-action="logout">Logout</button>
+        </div>
+    </header>
+    <main class="container">
+        <section class="panel" id="tab-reports">
+            <div class="card">
+                <h2>Reports</h2>
+                <div class="inline"><label>From<input type="date" id="rp-from"></label><label>To<input type="date"
+                            id="rp-to"></label>
+                    <label>Doctor<select id="rp-doctor"></select></label>
+                </div>
+                <button class="btn" id="rp-run">Show report</button> <button class="btn sec" id="rp-demo">Add demo
+                    history</button>
+                <div id="rp-out"></div>
+            </div>
+        </section>
+        <section class="panel" id="tab-doctors">
+            <div class="card">
+                <h2>Add doctor</h2>
+                <form id="doc-form" novalidate>
+                    <div class="inline"><label>Name<input id="dc-name"></label><label>Username<input
+                                id="dc-user"></label>
+                        <label>Password<input id="dc-pw" type="password"></label><label>Specialty<input
+                                id="dc-spec"></label>
+                        <label>Avg consult (min)<input id="dc-avg" type="number" value="10"></label>
+                    </div><button class="btn" type="submit">Add doctor</button>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Doctors</h2>
+                <div id="dc-list"></div>
+            </div>
+        </section>
+    </main>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/queue.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/pages/admin.js"></script>
+</body>
+
+</html>

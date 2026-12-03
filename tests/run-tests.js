@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm');
 const mem = {}; const ctx = { localStorage: { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => delete mem[k] }, console, Date, location: {} };
 vm.createContext(ctx);
-['storage', 'auth', 'queue', 'booking', 'ui'].forEach(f => { try { vm.runInContext(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8').replace(/^const (\w+) =/m, 'var $1 ='), ctx); } catch (e) {} });
+['storage', 'auth', 'queue', 'booking', 'ui'].forEach(f => { try { vm.runInContext(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8').replace(/^const (\w+) =/m, 'var $1 ='), ctx); } catch (e) { } });
 const run = c => vm.runInContext(c, ctx); let pass = 0, fail = 0;
 const t = (name, cond) => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name); };
 run('Store.seed()');
