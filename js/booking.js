@@ -31,5 +31,21 @@ const Booking = {
     const all = Store.get('appointments'); all.push(appt); Store.set('appointments', all);
     return { ok: true, appt };
   },
+  // Clinic rule: only Booked appointments, and not within 30 minutes of the slot
+  changeError(appt) {
+    if (!appt || appt.status !== 'Booked') return 'Only booked appointments can be changed';
+    if (appt.date === Store.today()) {
+      const now = new Date();
+      if (Booking.toMin(appt.time) - (now.getHours() * 60 + now.getMinutes()) < 30) return 'Changes are not allowed within 30 minutes of the slot';
+    }
+    return null;
+  },
+  cancel(id) {
+    const appt = Store.get('appointments').find(a => a.id === id);
+    const err = Booking.changeError(appt);
+    if (err) return { ok: false, error: err };
+    Store.update('appointments', id, { status: 'Cancelled', completedAt: Date.now() });
+    return { ok: true };
+  },
 
 };
