@@ -38,7 +38,7 @@
     else {
       const e = Queue.estimate(my);
       html += `<div class="grid"><div class="stat"><b>#${my.tokenNo}</b>Your token</div><div class="stat"><b>${e.ahead}</b>Patients ahead</div>
-        <div class="stat"><b>${e.minutes}-${e.minutes + 10} min</b>Estimated wait</div></div>`;
+        <div class="stat"><b>${e.minutes}-${e.minutes + Queue.avgConsult(d)} min</b>Estimated wait</div></div>`;
       if (e.ahead <= 3) html += '<p class="alert">Your turn is near. Please be ready at the clinic.</p>'; // in-app reminder
     }
     html += '<h3>Tokens waiting</h3>' + (q.length ? q.map(a => `<div class="row"><div class="tok">#${a.tokenNo}</div>${UI.badge(a.status)}${a.priority ? '<span class="badge b-Priority">Priority</span>' : ''}</div>`).join('') : '<p class="muted">Nobody is waiting.</p>');
@@ -50,9 +50,11 @@
     const b = e.target.closest('[data-action]'); if (!b) return;
     const a = b.dataset.action, id = Number(b.dataset.id);
     if (a === 'book') {
-      const r = Booking.book(session.id, Number($('bk-doctor').value), $('bk-date').value, b.dataset.time);
+      const doc = Number($('bk-doctor').value), date = $('bk-date').value;
+      const r = rescheduleId ? Booking.reschedule(rescheduleId, session.id, doc, date, b.dataset.time)
+                             : Booking.book(session.id, doc, date, b.dataset.time);
       if (!r.ok) { UI.toast(r.error, 'err'); renderSlots(); return; }
-      if (rescheduleId) { Booking.cancel(rescheduleId); rescheduleId = null; $('rs-note').hidden = true; }
+      if (rescheduleId) { rescheduleId = null; $('rs-note').hidden = true; }
       const t = r.appt;
       $('bk-result').innerHTML = `<div class="card"><h2>Booking confirmed</h2><div class="now">Token #${t.tokenNo}</div>
         <p>Appointment ID ${t.id} - ${UI.esc(UI.doctorName(t.doctorId))} - ${t.date} at ${t.time}</p></div>`;
@@ -61,6 +63,8 @@
       const r = Booking.cancel(id);
       if (r.ok) UI.toast('Appointment cancelled'); else UI.toast(r.error, 'err');
       renderAll();
+    } else if (a === 'cancel-reschedule') {
+      rescheduleId = null; $('rs-note').hidden = true;
     } else if (a === 'reschedule') {
       const err = Booking.changeError(Store.get('appointments').find(x => x.id === id));
       if (err) { UI.toast(err, 'err'); return; }
