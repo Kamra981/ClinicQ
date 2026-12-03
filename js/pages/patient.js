@@ -44,6 +44,7 @@
     html += '<h3>Tokens waiting</h3>' + (q.length ? q.map(a => `<div class="row"><div class="tok">#${a.tokenNo}</div>${UI.badge(a.status)}${a.priority ? '<span class="badge b-Priority">Priority</span>' : ''}</div>`).join('') : '<p class="muted">Nobody is waiting.</p>');
     $('lq-body').innerHTML = html;
   }
+  function renderAll() { renderSlots(); renderMine(); renderHistory(); renderQueue(); }
 
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-action]'); if (!b) return;
@@ -55,11 +56,15 @@
       const t = r.appt;
       $('bk-result').innerHTML = `<div class="card"><h2>Booking confirmed</h2><div class="now">Token #${t.tokenNo}</div>
         <p>Appointment ID ${t.id} - ${UI.esc(UI.doctorName(t.doctorId))} - ${t.date} at ${t.time}</p></div>`;
-      UI.toast('Appointment booked');
+      UI.toast('Appointment booked'); renderAll();
     } else if (a === 'cancel') {
       const r = Booking.cancel(id);
       if (r.ok) UI.toast('Appointment cancelled'); else UI.toast(r.error, 'err');
-
+      renderAll();
+    } else if (a === 'reschedule') {
+      const err = Booking.changeError(Store.get('appointments').find(x => x.id === id));
+      if (err) { UI.toast(err, 'err'); return; }
+      rescheduleId = id; $('rs-note').hidden = false; UI.showTab('book');
     }
   });
   $('bk-doctor').addEventListener('change', renderSlots);
@@ -67,5 +72,5 @@
   $('lq-doctor').addEventListener('change', renderQueue);
   window.addEventListener('storage', renderAll);
   setInterval(renderQueue, 4000); // live refresh
-
+  renderAll();
 })();
