@@ -29,8 +29,10 @@ const Booking = {
     if (clash) return { ok: false, error: 'You already have an appointment on this date. Cancel or reschedule it first.' };
     const patient = Store.get('users').find(u => u.id === patientId);
     const tokenNo = Queue.nextTokenNo(doctorId, date);
-    const appt = { id: Store.nextId('appt'), patientId, patientName: patient.name, phone: patient.phone, doctorId, date, time,
-      source: 'online', status: 'Booked', tokenNo, priority: false, reason: '', order: tokenNo, createdAt: Date.now() };
+    const appt = {
+      id: Store.nextId('appt'), patientId, patientName: patient.name, phone: patient.phone, doctorId, date, time,
+      source: 'online', status: 'Booked', tokenNo, priority: false, reason: '', order: tokenNo, createdAt: Date.now()
+    };
     const all = Store.get('appointments'); all.push(appt); Store.set('appointments', all);
     return { ok: true, appt };
   },

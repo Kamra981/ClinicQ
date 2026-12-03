@@ -1,10 +1,51 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>ClinicQ - Reception</title></head><body><header class="topbar"><div class="brand">Clinic<span>Q</span></div><nav class="tabs">
-<button data-tab="desk">Reception desk</button></nav><div class="user"><span id="user-name"></span><button class="btn ghost sm" data-action="logout">Logout</button></div></header><main class="container">
-<section class="panel" id="tab-desk"><div class="card"><h2>New walk-in</h2>
-<form id="walkin-form" novalidate><div class="inline"><label>Doctor<select id="rc-doctor"></select></label>
-<label>Patient name<input id="wi-name"></label><label>Phone<input id="wi-phone" inputmode="numeric" maxlength="11"></label></div>
-<label><input type="checkbox" id="wi-prio">Priority / emergency</label>
-<label id="wi-reason-wrap" hidden>Reason<input id="wi-reason"></label>
-<button class="btn" type="submit">Issue token</button></form><div id="wi-result"></div></div>
-<div class="card"><h2>Today's queue</h2><div id="rc-list"></div></div></section>
-</main><script src="js/storage.js"></script><script src="js/auth.js"></script><script src="js/queue.js"></script><script src="js/booking.js"></script><script src="js/ui.js"></script><script src="js/pages/reception.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ClinicQ - Reception</title>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">Clinic<span>Q</span></div>
+        <nav class="tabs">
+            <button data-tab="desk">Reception desk</button>
+        </nav>
+        <div class="user"><span id="user-name"></span><button class="btn ghost sm" data-action="logout">Logout</button>
+        </div>
+    </header>
+    <main class="container">
+        <section class="panel" id="tab-desk">
+            <div class="card">
+                <h2>New walk-in</h2>
+                <form id="walkin-form" novalidate>
+                    <div class="inline"><label>Doctor<select id="rc-doctor"></select></label>
+                        <label>Patient name<input id="wi-name"></label><label>Phone<input id="wi-phone"
+                                inputmode="numeric" maxlength="11"></label>
+                    </div>
+                    <label><input type="checkbox" id="wi-prio">Priority / emergency</label>
+                    <label id="wi-reason-wrap" hidden>Reason<input id="wi-reason"></label>
+                    <button class="btn" type="submit">Issue token</button>
+                </form>
+                <div id="wi-result"></div>
+            </div>
+            <div class="card">
+                <h2>Today's queue</h2>
+                <div id="rc-list"></div>
+            </div>
+        </section>
+    </main>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/queue.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/pages/reception.js"></script>
+</body>
+
+</html>

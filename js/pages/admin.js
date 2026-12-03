@@ -38,9 +38,11 @@
       UI.doctors().forEach(d => {
         for (let i = 0; i < 6; i++) {
           const t = new Date(date + 'T10:00:00').getTime() + i * 600000;
-          all.push({ id: Store.nextId('appt'), patientId: null, patientName: names[(i + day) % 8], phone: '0300000000' + i, doctorId: d.id, date, time: '',
+          all.push({
+            id: Store.nextId('appt'), patientId: null, patientName: names[(i + day) % 8], phone: '0300000000' + i, doctorId: d.id, date, time: '',
             source: i % 3 ? 'online' : 'walk-in', status: i === 5 ? 'No-show' : 'Completed', tokenNo: i + 1, priority: false, reason: '', order: i + 1,
-            checkedInAt: t, calledAt: t + (8 + i * 3) * 60000, completedAt: t + (20 + i * 3) * 60000 });
+            checkedInAt: t, calledAt: t + (8 + i * 3) * 60000, completedAt: t + (20 + i * 3) * 60000
+          });
         }
       });
     }
