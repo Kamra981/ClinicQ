@@ -36,6 +36,7 @@ const Auth = {
   logout() { localStorage.removeItem('cq_session'); location.href = 'index.html'; },
   addDoctor(name, phone, password, specialty, avgConsult) {
     if (!name.trim() || !phone.trim() || !specialty.trim()) return { ok: false, error: 'Name, username and specialty are required' };
+    if (!/^[A-Za-z0-9_]+$/.test(phone.trim())) return { ok: false, error: 'Username can only use letters, numbers and underscore' };
     if (password.length < 6) return { ok: false, error: 'Password must be at least 6 characters' };
     if (!(avgConsult >= 1 && avgConsult <= 120)) return { ok: false, error: 'Average consultation must be 1-120 minutes' };
     const users = Store.get('users');

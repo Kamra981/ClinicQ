@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm');
 const mem = {}; const ctx = { localStorage: { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => delete mem[k] }, console, Date, location: {} };
 vm.createContext(ctx);
-['storage', 'auth', 'queue', 'booking', 'ui'].forEach(f => { try { vm.runInContext(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8').replace(/^const (\w+) =/m, 'var $1 ='), ctx); } catch (e) { } });
+['storage', 'auth', 'queue', 'booking', 'ui'].forEach(f => { try { vm.runInContext(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8').replace(/^const (\w+) =/m, 'var $1 ='), ctx); } catch (e) {} });
 const run = c => vm.runInContext(c, ctx); let pass = 0, fail = 0;
 const t = (name, cond) => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name); };
 run('Store.seed()');
@@ -30,4 +30,18 @@ t('complete in-consultation', run("Queue.finish(Queue.order(2)[0].id,'Completed'
 t('skip moves token to back', run("(Queue.skip(Queue.order(2)[0].id), Queue.order(2).slice(-1)[0].patientName)") === 'P1');
 t('estimate = ahead x avg', run('Queue.estimate(Queue.order(2)[1]).minutes') === 10);
 t('remove doctor with active queue blocked', run('Auth.removeDoctor(2).ok') === false);
+// ---- Tests added after bug fixes (B1-B6) ----
+run("Queue.addWalkIn(3,'Q1','03005555551',false,'')"); run("Queue.addWalkIn(3,'Q2','03005555552',true,'bleeding')");
+t('B1 priority token first before skip', run('Queue.order(3)[0].patientName') === 'Q2');
+run('Queue.skip(Queue.order(3)[0].id)');
+t('B1 skipped priority token moves to back', run('Queue.order(3)[0].patientName') === 'Q1');
+const day2 = run("new Date(Date.now()+2*864e5).toLocaleDateString('en-CA')");
+t('B2 patient first booking of the day ok', run(`Booking.book(5,3,'${day2}','10:00').ok`) === true);
+t('B2 same patient same date blocked', run(`Booking.book(5,2,'${day2}','10:00').ok`) === false);
+const apptId = run(`Store.get('appointments').find(a => a.patientId === 5 && a.date === '${day2}').id`);
+t('B4 reschedule on same date works', run(`Booking.reschedule(${apptId},5,3,'${day2}','10:30').ok`) === true);
+t('B4 old appointment cancelled after reschedule', run(`Store.get('appointments').find(a => a.id === ${apptId}).status`) === 'Cancelled');
+t('B3 schedule shrink blocked by existing booking', run("Booking.saveSchedule(3,'09:00','10:00',30).ok") === false);
+t('B6 username with space rejected', run("Auth.addDoctor('Dr X','a b','123456','ENT',10).ok") === false);
+t('B6 valid username accepted', run("Auth.addDoctor('Dr Y','drY_1','123456','ENT',10).ok") === true);
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -8,11 +8,13 @@ const Queue = {
     return Store.get('appointments').filter(a => a.doctorId === doctorId && a.date === date);
   },
   // Live queue: patient in consultation first, then priority tokens, then by order number
+  // A priority token loses its priority boost once the doctor skips it (so Skip really moves it back)
   order(doctorId, date = Store.today()) {
+    const boost = a => (a.priority && !a.skipped ? 1 : 0);
     return Queue.forDay(doctorId, date)
       .filter(a => a.status === 'In Consultation' || a.status === 'Waiting')
       .sort((a, b) => ((b.status === 'In Consultation') - (a.status === 'In Consultation')) ||
-        (b.priority - a.priority) || (a.order - b.order));
+                      (boost(b) - boost(a)) || (a.order - b.order));
   },
   // Everything still open today (queue + booked patients who have not arrived)
   pending(doctorId) {
@@ -52,7 +54,7 @@ const Queue = {
     if (on && !reason.trim()) return { ok: false, error: 'A reason is required for priority' };
     const a = Store.get('appointments').find(x => x.id === id);
     if (!a || !['Booked', 'Waiting'].includes(a.status)) return { ok: false, error: 'Priority can only be set on open tokens' };
-    Store.update('appointments', id, { priority: !!on, reason: on ? reason.trim() : '' });
+    Store.update('appointments', id, { priority: !!on, reason: on ? reason.trim() : '', skipped: false });
     return { ok: true };
   },
   addWalkIn(doctorId, name, phone, priority, reason) {
@@ -63,11 +65,9 @@ const Queue = {
     if (Queue.forDay(doctorId, today).some(a => a.phone === phone.trim() && ['Booked', 'Waiting', 'In Consultation'].includes(a.status)))
       return { ok: false, error: 'Patient already has a token today. Use Check-in instead.' };
     const tokenNo = Queue.nextTokenNo(doctorId, today);
-    const appt = {
-      id: Store.nextId('appt'), patientId: null, patientName: name.trim(), phone: phone.trim(), doctorId, date: today,
+    const appt = { id: Store.nextId('appt'), patientId: null, patientName: name.trim(), phone: phone.trim(), doctorId, date: today,
       time: '', source: 'walk-in', status: 'Waiting', tokenNo, priority: !!priority, reason: priority ? reason.trim() : '',
-      order: tokenNo, createdAt: Date.now(), checkedInAt: Date.now()
-    };
+      order: tokenNo, createdAt: Date.now(), checkedInAt: Date.now() };
     const all = Store.get('appointments'); all.push(appt); Store.set('appointments', all);
     return { ok: true, appt };
   },

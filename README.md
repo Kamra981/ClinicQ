@@ -1,13 +1,14 @@
 # ClinicQ - Online Appointment & Token Queue System
 
-Web app for small clinics and OPDs: patients book slots and get a token, receptionists issue walk-in tokens,
+Web app for small clinics and OPDs: patients book slots and get a token, receptionists issue walk-in and priority tokens,
 doctors call the next patient, and the admin sees reports. Built with HTML, CSS and JavaScript only.
-Data is stored in browser Local Storage.
+Data is stored in browser Local Storage (no backend).
 
-
+- **Live site:** PASTE-YOUR-GITHUB-PAGES-URL-HERE
+- **Figma design + prototype:** PASTE-YOUR-FIGMA-LINK-HERE
 
 ## Run locally
-Open `index.html` in a browser. No install needed.
+Just open `index.html` in a browser. No install needed.
 
 ## Demo accounts
 | Role | Username | Password |
@@ -17,8 +18,13 @@ Open `index.html` in a browser. No install needed.
 | Receptionist | reception | rec123 |
 | Admin | admin | admin123 |
 
-## Structure
-`js/storage.js` data tier, `js/auth.js` login and roles, `js/booking.js` slots and booking, `js/queue.js` token queue, `js/ui.js` DOM helpers, `js/pages/*.js` one file per screen.
+## Architecture (3-Tier, client-side)
+- Presentation: HTML + `css/style.css` + `js/pages/*.js` (one script per screen)
+- Logic: `js/auth.js`, `js/booking.js`, `js/queue.js`, `js/ui.js`
+- Data: `js/storage.js` over browser Local Storage
+
+## Testing
+White-box tests: `node tests/run-tests.js` (30 tests: branch, boundary, loop). Black-box test table is in the project report.
 
 ## Team
-Kamran Abbas (25F-3065), Faisal Ali (25F-3078) - FAST NUCES, BSE-3B
+Kamran Abbas (25F-3065), Faisal Ali (25F-3078) - FAST NUCES, BSE-3B, SE1001-ITSE, Mam Amna Awan
