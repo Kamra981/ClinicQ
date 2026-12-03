@@ -55,5 +55,32 @@ const Queue = {
     Store.update('appointments', id, { priority: !!on, reason: on ? reason.trim() : '' });
     return { ok: true };
   },
-
+  addWalkIn(doctorId, name, phone, priority, reason) {
+    if (!name.trim() || !phone.trim()) return { ok: false, error: 'Name and phone are required' };
+    if (!Auth.validatePhone(phone.trim())) return { ok: false, error: 'Phone must be 11 digits like 03001234567' };
+    if (priority && !reason.trim()) return { ok: false, error: 'A reason is required for priority' };
+    const today = Store.today();
+    if (Queue.forDay(doctorId, today).some(a => a.phone === phone.trim() && ['Booked', 'Waiting', 'In Consultation'].includes(a.status)))
+      return { ok: false, error: 'Patient already has a token today. Use Check-in instead.' };
+    const tokenNo = Queue.nextTokenNo(doctorId, today);
+    const appt = {
+      id: Store.nextId('appt'), patientId: null, patientName: name.trim(), phone: phone.trim(), doctorId, date: today,
+      time: '', source: 'walk-in', status: 'Waiting', tokenNo, priority: !!priority, reason: priority ? reason.trim() : '',
+      order: tokenNo, createdAt: Date.now(), checkedInAt: Date.now()
+    };
+    const all = Store.get('appointments'); all.push(appt); Store.set('appointments', all);
+    return { ok: true, appt };
+  },
+  // Average consultation minutes: real data after 3 completed visits, else doctor's default
+  avgConsult(doctorId) {
+    const doc = Store.get('users').find(u => u.id === doctorId);
+    const done = Queue.forDay(doctorId).filter(a => a.status === 'Completed' && a.calledAt);
+    if (done.length < 3) return (doc && doc.avgConsult) || 10;
+    return Math.max(1, Math.round(done.reduce((s, a) => s + (a.completedAt - a.calledAt), 0) / done.length / 60000));
+  },
+  // Estimated wait = people ahead x average consultation time
+  estimate(appt) {
+    const ahead = Math.max(Queue.order(appt.doctorId, appt.date).findIndex(a => a.id === appt.id), 0);
+    return { ahead, minutes: ahead * Queue.avgConsult(appt.doctorId) };
+  }
 };
