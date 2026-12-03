@@ -51,5 +51,17 @@
     UI.toast('Demo history added'); runReport();
   }
 
-
+  $('rp-run').addEventListener('click', runReport);
+  $('rp-demo').addEventListener('click', addDemo);
+  $('doc-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = Auth.addDoctor($('dc-name').value, $('dc-user').value, $('dc-pw').value, $('dc-spec').value, Number($('dc-avg').value));
+    if (r.ok) { UI.toast('Doctor added'); e.target.reset(); $('dc-avg').value = 10; renderDoctors(); fillReportDoctors(); } else UI.toast(r.error, 'err');
+  });
+  $('dc-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-action="remove"]'); if (!b) return;
+    const r = Auth.removeDoctor(Number(b.dataset.id));
+    if (r.ok) { UI.toast('Doctor removed'); renderDoctors(); fillReportDoctors(); } else UI.toast(r.error, 'err');
+  });
+  fillReportDoctors(); renderDoctors();
 })();
